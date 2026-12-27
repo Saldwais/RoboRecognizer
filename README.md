@@ -1,6 +1,8 @@
 # RoboRecognizer by Saleh Aldwais
 
-![RoboRecognizer marketing illustration](docs/marketing/project-cover.jpg)
+[![RoboRecognizer project showcase and documented evidence](docs/marketing/project-evidence.jpg)](https://github.com/Saldwais/RoboRecognizer#run-it)
+
+**[Explore the documented evidence](https://github.com/Saldwais/RoboRecognizer#run-it)** · [View original project artwork](docs/marketing/project-cover.jpg)
 
 RoboRecognizer helps your robot camera understand what's in view. It draws boxes around objects, lets you type what you want it to look for, and can describe the view in plain language using the objects it detects. It started as a camera experiment on XLeRobot and also works with a standard USB camera or a saved image.
 
