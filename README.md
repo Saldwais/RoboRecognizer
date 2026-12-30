@@ -39,3 +39,24 @@ RoboRecognizer can be used on its own. In the local [RoboPilot](https://github.c
 I’ll keep developing RoboRecognizer and testing it with the XLeRobot center and wrist cameras. The next steps are more reliable recognition of everyday objects, steadier detection across moving frames, and a verified ROS 2 camera and detection demo. Later, I plan to add LiDAR to combine camera labels with measured distances and improve the robot’s view of nearby obstacles.
 
 RoboRecognizer uses [Ultralytics YOLO and YOLO-World](https://docs.ultralytics.com/models/yolo-world). The project code is MIT licensed. The upstream models and dependencies have their own license terms.
+
+## Analyze saved images and export detections
+
+```sh
+python recognize.py --image-dir saved-images --targets "bottle" --describe --json-output detections.json
+python recognize.py --image kitchen.jpg --json-output kitchen.json
+```
+
+Directory mode processes supported JPG, JPEG, PNG, BMP, and WebP files directly inside that directory, in filename order, reusing one detector. Subdirectories are not scanned. The JSON file contains normalized bounding boxes, confidence scores, and object counts, without embedding annotated images. If an image cannot be read, it is recorded as an error and the remaining images are processed; the command then exits with 1. Existing JSON output files are never overwritten. Totals count detections across images, not unique physical objects.
+
+Run the offline CLI tests without installing the recognition models:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+These tests use a simulated detector and do not measure recognition accuracy.
+
+## Latest verification
+
+On December 30, 2026, `python3 -m unittest discover -s tests -v`: **5/5 tests passed**. See [verification results](validation/2026-12-30-development.md). Tests mock the detector. Real YOLO models, recognition accuracy, and live cameras were not tested.
